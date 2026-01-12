@@ -20,6 +20,7 @@ O MVP do app será composto pelo jogo Impostor, onde um dos jogadores, o imposto
     style="padding-right: 10px;" 
     src= "https://www.svgrepo.com/show/374112/swift.svg"
 />
+Swift
 
 ## Frameworks utilizados
 
