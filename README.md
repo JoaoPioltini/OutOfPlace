@@ -1,14 +1,13 @@
 # Swift Student Challenge
+> Status do Projeto: Em desenvolvimento :warning:
 
 ##  Descrição do projeto
 App de jogos em que o celular é apenas um facilitador da experiência.
-
 
 ##  Como será o projeto
 O projeto trata-se de desenvolver um aplicativo de jogos para Iphone, voltado a famílias e amigos, no qual o celular atua como um facilitador da experiência, e não como o protagonista. O aplicativo será pensado para promover interação real entre as pessoas, oferecendo um design acessível para diferentes idades, além de níveis de dificuldade adaptados a cada faixa etária.
 O MVP do app será composto pelo jogo Impostor, onde um dos jogadores, o impostor, não saberá a palavra, enquanto os outros jogadores saberão e tentarão descobrir quem é o impostor. O app contará com um algoritmo para determinar aleatoriamente quem é o impostor, um timer para a partida, uma lista de participantes, diferentes temas de palavras e a pontuação dos vencedores da partida.
 
-> Status do Projeto: Em desenvolvimento :warning:
 
 ## Linguagem de desenvolvimento
 
@@ -20,4 +19,15 @@ O MVP do app será composto pelo jogo Impostor, onde um dos jogadores, o imposto
     style="padding-right: 10px;" 
     src= "https://www.svgrepo.com/show/374112/swift.svg"
 />
+
+## Frameworks utilizados
+SwiftData
+CoreHaptics
+(mais em breve...)
+
+## Funcionalidades
+Seleção de participantes
+Determinação do impostor
+Timer do jogo
+Ranking de vencedores
 
