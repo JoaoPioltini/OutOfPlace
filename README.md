@@ -1,7 +1,7 @@
 # SwiftStudentChallenge
 
 ##  Overview
-Esse projeto está sendo desenvolvido para o desafio Swift Student Challenge
+Projeto em desenvolvimento para o desafio Swift Student Challenge
 
 
 ##  Como será o projeto
