@@ -24,13 +24,18 @@ O MVP do app será composto pelo jogo Impostor, onde um dos jogadores, o imposto
 ## Frameworks utilizados
 
 Interface: SwiftUI (declarativa e acessível)
+
 Persistência de Dados: SwiftData (armazenamento de perfis e rankings)
+
 Experiência Sensorial: CoreHaptics (feedback tátil imersivo durante o sorteio e o timer)
 
 ## Funcionalidades
 Seleção de participantes
+
 Determinação do impostor
+
 Timer do jogo
+
 Ranking de vencedores
 
 ## Autor
