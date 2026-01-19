@@ -9,7 +9,9 @@ import SwiftUI
 
 struct ThemesView: View {
     private let adaptiveColumn = [
-        GridItem(.adaptive(minimum: 150))
+                GridItem(.flexible(minimum: 50, maximum: .infinity)),
+                GridItem(.flexible(minimum: 50, maximum: .infinity))
+        
     ]
     @State var selectedTheme: Theme?
     
@@ -38,7 +40,8 @@ struct ThemesView: View {
                                 }
                             }
                         }
-                        Spacer()
+                        .padding()
+                       
                         
                         NavigationLink(){
                             if let selectedTheme{
@@ -52,13 +55,13 @@ struct ThemesView: View {
                         .padding(.horizontal, 24)
                         .padding(.bottom, 26)
                         
-                        Spacer()
                         
                     }
-                    .safeAreaInset(edge: .top) {
-                        Color.clear.frame(height: 25)
-                    }
+                    
                 }
+            }
+            .safeAreaInset(edge: .top){
+                Color.clear.frame(height: 40)
             }
         }
     }

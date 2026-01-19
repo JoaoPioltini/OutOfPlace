@@ -17,6 +17,7 @@ let package = Package(
             name: "OutOfPlace",
             targets: ["AppModule"],
             bundleIdentifier: "joaoPioltini.OutOfPlace",
+            teamIdentifier: "LCN93X22N5",
             displayVersion: "1.0",
             bundleVersion: "1",
             appIcon: .placeholder(icon: .chatMessage),

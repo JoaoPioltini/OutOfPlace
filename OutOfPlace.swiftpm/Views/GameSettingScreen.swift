@@ -12,6 +12,8 @@ struct GameSettingScreen: View {
     @State private var players: [Player]
     @State private var impostors: Int = 1
     @State private var isLabel: Bool = false
+    @State private var showPlayersScreen = false
+    @State private var duration: Int = 5
     init(theme: Theme) {
         self.theme = theme
         _players = State(initialValue:
@@ -21,37 +23,63 @@ struct GameSettingScreen: View {
                                 Player(name: "Player 3", iconName: .heart, hasSeenWord: false, role: .civilian)
                             ])
     }
+    
     var body: some View {
-        ZStack{
-            Background()
-            VStack{
-                Text("Game Settings")
-                    .foregroundStyle(Color.buttonColor)
-                    .font(.largeTitle)
-                    .bold()
+        NavigationStack{
+            ZStack{
+                Background()
+                VStack{
+                    Text("Game Settings")
+                        .foregroundStyle(Color.buttonColor)
+                        .font(.largeTitle)
+                        .bold()
+                    
+                    SettingComponentList(
+                        title: "Player",
+                        value: "\(players.count)",
+                        action: {
+                            showPlayersScreen = true
+                        },
+                        onDecrease: {
+                            if impostors > 1{
+                                impostors -= 1
+                            }
+                        },
+                        onIncrease: {
+                            if impostors < players.count - 1{
+                                impostors += 1
+                            }
+                        },
+                        onDecreaseDuration: {
+                            if duration > 1{
+                                duration -= 1
+                            }
+                        },
+                        onIncreaseDuration: {
+                            if duration<19{
+                                duration+=1
+                            }
+                        },
+                        duration: $duration,
+                        impostors: $impostors,
+                        isLabel: $isLabel
+                    )
+                    Spacer()
+                        
+                    
+                }
+                .safeAreaInset(edge: .top){
+                    Color.clear.frame(height: 100)
+                }
                 
-                SettingComponentList(
-                    title: "Player",
-                    value: "\(players.count)",
-                    action: {},
-                    onDecrease: {
-                        if impostors > 1{
-                            impostors -= 1
-                        }
-                    },
-                    onIncrease: {
-                        if impostors < players.count - 1{
-                            impostors += 1
-                        }
-                    },
-                    impostors: $impostors,
-                    isLabel: $isLabel
-                )
+                NavigationLink(
+                    destination: PlayersScreen(players: $players),
+                    isActive: $showPlayersScreen){
+                        EmptyView()
+                    }
+                
                 
             }
-            
-            
-            
         }
     }
 }

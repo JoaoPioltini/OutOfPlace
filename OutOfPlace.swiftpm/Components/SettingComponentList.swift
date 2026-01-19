@@ -13,6 +13,9 @@ struct SettingComponentList: View {
     let action: () -> Void
     let onDecrease: () -> Void
     let onIncrease: () -> Void
+    let onDecreaseDuration: () -> Void
+    let onIncreaseDuration: () -> Void
+    @Binding var duration: Int
     @Binding var impostors: Int
     @Binding var isLabel: Bool
     
@@ -47,11 +50,18 @@ struct SettingComponentList: View {
                     Spacer()
                     Button(action: onDecrease){
                         Image(systemName: "minus")
+                            .font(.title2)
+                            .foregroundStyle(Color.black)
                     }
+                    
+                    
                     Text("\(impostors)")
                         .foregroundStyle(Color.black)
                     Button(action: onIncrease){
                         Image(systemName: "plus")
+                            .font(.title2)
+                            .foregroundStyle(Color.black)
+                            
                     }
                 }
                 .padding(.horizontal)
@@ -65,7 +75,37 @@ struct SettingComponentList: View {
                     Text("Hint for impostor")
                         .foregroundStyle(Color.black)
                     Spacer()
-                    Toggle("Hint", isOn: $isLabel)
+                    Toggle("", isOn: $isLabel)
+
+                   
+                }
+                .padding(.horizontal)
+            }
+            .frame(maxWidth: 320, maxHeight: 80)
+            
+            ZStack{
+                RoundedRectangle(cornerRadius: 10)
+                    .foregroundStyle(Color.buttonColor)
+                HStack{
+                    Text("Duration")
+                        .foregroundStyle(Color.black)
+                    Spacer()
+                    
+                    Button(action: onDecreaseDuration){
+                        Image(systemName: "minus")
+                            .font(.title2)
+                            .foregroundStyle(Color.black)
+                    }
+                    
+                    Text("\(duration)")
+                        .foregroundStyle(Color.black)
+                    Button(action: onIncreaseDuration){
+                        Image(systemName: "plus")
+                            .font(.title2)
+                            .foregroundStyle(Color.black)
+                            
+                    }
+                    
 
                    
                 }
@@ -80,5 +120,5 @@ struct SettingComponentList: View {
 }
 
 #Preview {
-    SettingComponentList(title: "", value: "1", action: {}, onDecrease: {}, onIncrease: {}, impostors: .constant(1), isLabel: .constant(true))
+    SettingComponentList(title: "", value: "1", action: {}, onDecrease: {}, onIncrease: {}, onDecreaseDuration: {}, onIncreaseDuration: {}, duration: .constant(5), impostors: .constant(1), isLabel: .constant(true))
 }
