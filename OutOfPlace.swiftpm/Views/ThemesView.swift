@@ -32,7 +32,7 @@ struct ThemesView: View {
                         LazyVGrid(columns: adaptiveColumn, spacing: 20){
                             ForEach(Theme.all){ theme in
                                 GridButton(
-                                    theme: theme,
+                                    image: theme.image, name: theme.name,
                                     isSelected: selectedTheme?.id == theme.id
                                 ) {
                                     selectedTheme = theme

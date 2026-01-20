@@ -8,13 +8,14 @@
 import SwiftUI
 
 struct GridButton: View {
-    let theme: Theme
+    let image: String
+    let name: String
     let isSelected: Bool
     let onSelect: () -> Void
     var body: some View {
         Button(action: onSelect){
             VStack{
-                Image(theme.image)
+                Image(image)
                     .resizable()
                     .scaledToFit()
                     .frame(height: 140)
@@ -22,7 +23,7 @@ struct GridButton: View {
                         RoundedRectangle(cornerRadius: 10)
                             .stroke(isSelected ? Color.green : Color.clear, lineWidth: 4)
                     )
-                Text(theme.name)
+                Text(name)
                     .foregroundStyle(Color.buttonColor)
             }
         }

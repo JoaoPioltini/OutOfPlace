@@ -25,4 +25,10 @@ extension Color{
         green: 234/255,
         blue: 220/255
     )
+    
+    static let yellowColor = Color(
+        red: 242/255,
+        green: 201/255,
+        blue: 76/255
+    )
 }

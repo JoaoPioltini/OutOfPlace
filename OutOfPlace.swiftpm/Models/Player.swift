@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Player: Identifiable{
+struct Player: Identifiable, Equatable{
     var id = UUID()
     var name: String
     var iconName: PlayerIcon

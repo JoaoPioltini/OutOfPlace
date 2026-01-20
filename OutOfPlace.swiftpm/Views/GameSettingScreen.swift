@@ -14,6 +14,7 @@ struct GameSettingScreen: View {
     @State private var isLabel: Bool = false
     @State private var showPlayersScreen = false
     @State private var duration: Int = 5
+    @State private var showGameScreen = false
     init(theme: Theme) {
         self.theme = theme
         _players = State(initialValue:
@@ -66,6 +67,12 @@ struct GameSettingScreen: View {
                     )
                     Spacer()
                         
+                    Button("Start the game"){
+                        showGameScreen = true
+                    }
+                    .buttonStyle(.primary)
+                    .frame(maxWidth: 320, maxHeight: 80)
+                    Spacer()
                     
                 }
                 .safeAreaInset(edge: .top){
@@ -77,6 +84,19 @@ struct GameSettingScreen: View {
                     isActive: $showPlayersScreen){
                         EmptyView()
                     }
+                
+                NavigationLink(
+                    destination: GameScreen(
+                        player: players,
+                        theme: theme,
+                        impostorCount: impostors,
+                        hint: isLabel,
+                        duration: duration,
+                    ),
+                    isActive: $showGameScreen
+                ) {
+                    EmptyView()
+                }
                 
                 
             }
