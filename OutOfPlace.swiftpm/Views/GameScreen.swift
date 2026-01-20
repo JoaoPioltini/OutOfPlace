@@ -36,6 +36,11 @@ struct GameScreen: View {
                 hint: hint,
                 duration: duration
             ))
+        
+        _timerObject = StateObject(
+            wrappedValue: TimerObject(
+                timerColor: .red,
+                lenght: duration * 60))
     }
     
     @State var showDiscussionView: Bool = false
@@ -131,7 +136,7 @@ struct GameScreen: View {
                     .frame(width: 200, height: 200)
                 }
                 NavigationLink(
-                    destination: DiscussionView(timerObject: timerObject),
+                    destination: DiscussionView(timerObject: timerObject, viewModel: viewModel),
                     isActive: $showDiscussionView
                 ) {
                     EmptyView()

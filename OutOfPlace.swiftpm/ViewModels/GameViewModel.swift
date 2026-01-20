@@ -10,10 +10,10 @@ import Foundation
 
 class GameViewModel: ObservableObject{
     @Published var players: [Player]
+    @Published var secretWord: String
     let theme: Theme
     let impostorCount: Int
     let hint: Bool
-    let secretWord: String
     let duration: Int
     
     init(players: [Player], theme: Theme, impostorCount: Int, hint: Bool, duration: Int) {
@@ -61,6 +61,18 @@ class GameViewModel: ObservableObject{
         players.allSatisfy{
             $0.hasSeenWord
         }
+        
+    }
+    
+    func resetGame(){
+        secretWord = theme.words.randomElement() ?? ""
+        
+        for i in players.indices{
+            players[i].hasSeenWord = false
+            players[i].role = .civilian
+        }
+        
+        distributeRoles()
         
     }
     

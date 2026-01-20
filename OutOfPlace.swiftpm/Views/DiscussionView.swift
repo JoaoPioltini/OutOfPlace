@@ -9,7 +9,9 @@ import SwiftUI
 
 struct DiscussionView: View {
     @StateObject var timerObject: TimerObject
+    @StateObject var viewModel: GameViewModel
     @State var showFinishedView = false
+    @State var resetGame = false
     
 
     var body: some View {
@@ -45,7 +47,8 @@ struct DiscussionView: View {
                     
                     HStack(spacing: 20){
                         Button("Play again"){
-                            
+                            viewModel.resetGame()
+                            resetGame = true
                         }
                         
                         .buttonStyle(.primaryYellow)
@@ -69,6 +72,13 @@ struct DiscussionView: View {
             ) {
                 EmptyView()
             }
+            
+            NavigationLink(
+                destination: GameScreen(player: viewModel.players, theme: viewModel.theme, impostorCount: viewModel.impostorCount, hint: viewModel.hint, duration: viewModel.duration),
+                isActive: $resetGame
+            ) {
+                EmptyView()
+            }
         }
        
         .safeAreaInset(edge: .top){
@@ -85,6 +95,4 @@ struct DiscussionView: View {
     }
 }
 
-#Preview {
-    DiscussionView(timerObject: TimerObject(timerColor: .red, lenght: 120))
-}
+
