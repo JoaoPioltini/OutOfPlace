@@ -1,0 +1,49 @@
+import SwiftUI
+
+class TimerObject: ObservableObject {
+
+    let timerColor: Color
+    let lenght: Int
+
+    @Published var timeElapsed = 0   
+    @Published var isTimerRunning = false
+
+    var timer: Timer? = nil
+
+    init(timerColor: Color, lenght: Int) {
+        self.timerColor = timerColor
+        self.lenght = lenght
+    }
+
+    var remainingTime: Int {
+        lenght - timeElapsed
+    }
+
+    var progress: CGFloat {
+        CGFloat(timeElapsed) / CGFloat(lenght)
+    }
+
+    func startTimer() {
+        guard !isTimerRunning else { return }
+        isTimerRunning = true
+
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
+            if self.remainingTime > 0 {
+                self.timeElapsed += 1
+            } else {
+                self.stopTimer()
+            }
+        }
+    }
+
+    func stopTimer() {
+        isTimerRunning = false
+        timer?.invalidate()
+        timer = nil
+    }
+
+    func resetTimer() {
+        stopTimer()
+        timeElapsed = 0
+    }
+}
