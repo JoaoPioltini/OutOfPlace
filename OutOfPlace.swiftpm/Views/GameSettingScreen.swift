@@ -30,11 +30,7 @@ struct GameSettingScreen: View {
             ZStack{
                 Background()
                 VStack{
-                    Text("Game Settings")
-                        .foregroundStyle(Color.buttonColor)
-                        .font(.largeTitle)
-                        .bold()
-                    
+                    Spacer()
                     SettingComponentList(
                         title: "Player",
                         value: "\(players.count)",
@@ -66,18 +62,24 @@ struct GameSettingScreen: View {
                         isLabel: $isLabel
                     )
                     Spacer()
-                        
+                    
+                }
+               
+                .safeAreaInset(edge: .top){
+                    Text("Game Settings")
+                        .foregroundStyle(Color.buttonColor)
+                        .font(.largeTitle)
+                        .bold()
+                }
+                .safeAreaInset(edge: .bottom){
                     Button("Start the game"){
                         showGameScreen = true
                     }
                     .buttonStyle(.primary)
                     .frame(maxWidth: 320, maxHeight: 80)
-                    Spacer()
-                    
                 }
-                .safeAreaInset(edge: .top){
-                    Color.clear.frame(height: 100)
-                }
+                .padding()
+               
                 
                 NavigationLink(
                     destination: PlayersScreen(players: $players),

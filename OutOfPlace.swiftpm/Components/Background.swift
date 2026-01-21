@@ -12,7 +12,7 @@ import SwiftUI
 struct Background: View {
     var body: some View {
         ZStack{
-            
+//            
             if #available(iOS 17.0, *) {
                 Color(Color.backgroundColor)
                     .ignoresSafeArea()
@@ -21,7 +21,10 @@ struct Background: View {
             }
             
             Image("background2")
-                .frame(width: .infinity, height: .infinity)
+                .resizable()
+                .ignoresSafeArea()
+                
+               
         }
         
     }

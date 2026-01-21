@@ -18,15 +18,7 @@ struct DiscussionView: View {
         NavigationStack{
             ZStack{
                 Background()
-                VStack(){
-                    Text("Game in progress")
-                        .foregroundStyle(Color.buttonColor)
-                        .font(.largeTitle)
-                        .bold()
-                    
-                    
-                    Text("Talk carefuly. Someone doesn't belong")
-                        .foregroundStyle(Color.buttonColor)
+                VStack{
                     
                     TimerView(timerObject: timerObject)
                     
@@ -37,6 +29,7 @@ struct DiscussionView: View {
                         Text("Discussion phase")
                             .foregroundStyle(Color.buttonColor)
                             .font(.title2)
+                        
                     }
                     Text("One or more players **are impostors.**")
                         .foregroundStyle(Color.buttonColor)
@@ -44,26 +37,8 @@ struct DiscussionView: View {
                     Text("They are tryng to blend it!")
                         .foregroundStyle(Color.buttonColor)
                         .font(.title3)
-                    
-                    HStack(spacing: 20){
-                        Button("Play again"){
-                            viewModel.resetGame()
-                            resetGame = true
-                        }
-                        
-                        .buttonStyle(.primaryYellow)
-                        //
-                        
-                        Button("Finished the game"){
-                            showFinishedView = true
-                        }
-                        
-                        .buttonStyle(.primaryAccent)
-                        
-                        
-                    }
-                    
-                    
+                       
+
                 }
             }
             NavigationLink(
@@ -80,10 +55,43 @@ struct DiscussionView: View {
                 EmptyView()
             }
         }
-       
         .safeAreaInset(edge: .top){
-            Color.clear.frame(height: 40)
+            VStack{
+                Text("Game in progress")
+                    .foregroundStyle(Color.buttonColor)
+                    .font(.largeTitle)
+                    .bold()
+                
+                
+                Text("Talk carefuly. Someone doesn't belong")
+                    .foregroundStyle(Color.buttonColor)
+                    .font(.title3)
+                    .opacity(0.7)
+                
+                   
+            }
         }
+        .safeAreaInset(edge: .bottom){
+            HStack(spacing: 20){
+                Button("Play again"){
+                    viewModel.resetGame()
+                    resetGame = true
+                }
+                
+                .buttonStyle(.primaryYellow)
+                //
+                
+                Button("Finished the game"){
+                    showFinishedView = true
+                }
+                
+                .buttonStyle(.primaryAccent)
+                
+                
+            }
+            .padding(.bottom)
+        }
+       
         .onAppear(){
             timerObject.startTimer()
         }
@@ -93,6 +101,10 @@ struct DiscussionView: View {
         }
         
     }
+}
+
+#Preview {
+    DiscussionView(timerObject: TimerObject(timerColor: .red, lenght: 180), viewModel: GameViewModel(players: [], theme: Theme(name: "", image: "", words:[]), impostorCount: 1, hint: false, duration: 1), showFinishedView: false, resetGame: false)
 }
 
 

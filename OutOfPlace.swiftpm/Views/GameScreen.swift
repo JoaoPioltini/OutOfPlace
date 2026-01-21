@@ -10,15 +10,14 @@ import SwiftUI
 struct GameScreen: View {
     @StateObject var viewModel: GameViewModel
     @State var selectedPlayer: Player? = nil
-    @StateObject var timerObject = TimerObject(timerColor: .red, lenght: 180)
+    @StateObject var timerObject: TimerObject
+    
     private let adaptiveColumn = [
         GridItem(.flexible(minimum: 50)),
         GridItem(.flexible(minimum: 50))
         
     ]
-    
-
-    
+     
     @State private var viewOpacity: Double = 1.0
     
     init(
@@ -53,14 +52,6 @@ struct GameScreen: View {
             ZStack{
                 Background()
                 VStack(spacing: 0){
-                    Text("Players")
-                        .foregroundStyle(Color.buttonColor)
-                        .font(.largeTitle)
-                        .bold()
-                    
-                    
-                    Text("Click on yout name and discover the word")
-                        .foregroundStyle(Color.buttonColor)
                     
                     ScrollView{
                         LazyVGrid(columns: adaptiveColumn, spacing: 0){
@@ -72,10 +63,7 @@ struct GameScreen: View {
                                 }
                             }
                         }
-                    }.frame(maxHeight: 500)
-                        .padding()
-                    
-                    
+                    }
                     Button("Vote"){
                         if viewModel.allPlayersHaveSee(){
                             showDiscussionView = true
@@ -141,6 +129,21 @@ struct GameScreen: View {
                 ) {
                     EmptyView()
                 }
+            }
+            .safeAreaInset(edge: .top){
+                VStack{
+                    Text("Players")
+                        .foregroundStyle(Color.buttonColor)
+                        .font(.largeTitle)
+                        .bold()
+                    
+                    
+                    Text("Click on yout name and discover the word")
+                        .foregroundStyle(Color.buttonColor)
+                        .opacity(0.7)
+                        .font(.title3)
+                }
+                
             }
         }
     }

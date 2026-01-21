@@ -18,7 +18,7 @@ struct GridButton: View {
                 Image(image)
                     .resizable()
                     .scaledToFit()
-                    .frame(height: 140)
+                    .aspectRatio(1, contentMode: .fit)
                     .background(
                         RoundedRectangle(cornerRadius: 10)
                             .stroke(isSelected ? Color.green : Color.clear, lineWidth: 4)

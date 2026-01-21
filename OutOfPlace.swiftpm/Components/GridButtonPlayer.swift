@@ -24,7 +24,8 @@ struct GridButtonPlayer: View {
                 ZStack{
                     RoundedRectangle(cornerRadius: 10)
                         .foregroundStyle(Color.buttonColor)
-                        .frame(width: 150, height: 150)
+                        .scaledToFit()
+                        .aspectRatio(1, contentMode: .fit)
                     
                     Image(systemName: player.iconName.rawValue)
                         .font(.largeTitle)
