@@ -12,6 +12,7 @@ struct GridButtonPlayer: View {
     let isSelected: Bool
     @ObservedObject var viewModel: GameViewModel
     let onSelect: () -> Void
+    @State private var width: CGFloat = 0
    
     var body: some View {
         Button(action: {
@@ -20,24 +21,34 @@ struct GridButtonPlayer: View {
             }
         }
         ){
-            VStack{
+           
                 ZStack{
                     RoundedRectangle(cornerRadius: 10)
                         .foregroundStyle(Color.buttonColor)
                         .scaledToFit()
                         .aspectRatio(1, contentMode: .fit)
+                                              
+                    VStack{
                     
                     Image(systemName: player.iconName.rawValue)
-                        .font(.largeTitle)
+                        .font(.system(size: width / 2))
                         .foregroundStyle(Color.black)
-                       
-                }
-                
+                        
+                    
                     Text(player.name)
-                        .foregroundStyle(Color.buttonColor)
+                        .foregroundStyle(Color.black)
+                        .font(.title)
+                        .padding(.top)
+                        
+                }
+                   
+                
+                   
+            }
+            .readSize{ size in
+                width = size.width
             }
             .opacity(player.hasSeenWord ? 0.5 : 1)
-            .padding()
         }
         .disabled(player.hasSeenWord)
         

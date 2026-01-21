@@ -38,7 +38,7 @@ struct GameScreen: View {
         
         _timerObject = StateObject(
             wrappedValue: TimerObject(
-                timerColor: .red,
+                timerColor: .blueTimeColor,
                 lenght: duration * 60))
     }
     
@@ -59,9 +59,12 @@ struct GameScreen: View {
                                 ZStack{
                                     GridButtonPlayer(player: player, isSelected: selectedPlayer?.id == player.id, viewModel: viewModel){
                                         selectedPlayer = player
+                                        
                                     }
+                                    
                                 }
                             }
+                            
                         }
                     }
                     Button("Vote"){
@@ -116,7 +119,6 @@ struct GameScreen: View {
                                 viewModel.markAsSeen(player: player)
                                 selectedPlayer = nil
                             }
-                            .padding()
                             .background(Color.buttonColor)
                             .cornerRadius(15)
                         }

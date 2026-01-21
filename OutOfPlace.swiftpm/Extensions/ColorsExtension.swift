@@ -31,4 +31,12 @@ extension Color{
         green: 201/255,
         blue: 76/255
     )
+    
+    static let blueTimeColor = Color(
+        red: 105/255,
+        green: 197/255,
+        blue: 250/255
+    )
+   
+    
 }

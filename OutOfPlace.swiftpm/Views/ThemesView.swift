@@ -44,8 +44,11 @@ struct ThemesView: View {
                         .font(.largeTitle)
                         .bold()
                     Text("click on the theme you want to play")
-                        .opacity(0.7)
                         .foregroundStyle(Color.buttonColor)
+                        .font(.title3)
+                        .opacity(0.7)
+                       
+                     
                     
                       
                 }

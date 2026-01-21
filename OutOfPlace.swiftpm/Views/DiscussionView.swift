@@ -89,7 +89,7 @@ struct DiscussionView: View {
                 
                 
             }
-            .padding(.bottom)
+//            .padding(.bottom)
         }
        
         .onAppear(){
@@ -104,7 +104,7 @@ struct DiscussionView: View {
 }
 
 #Preview {
-    DiscussionView(timerObject: TimerObject(timerColor: .red, lenght: 180), viewModel: GameViewModel(players: [], theme: Theme(name: "", image: "", words:[]), impostorCount: 1, hint: false, duration: 1), showFinishedView: false, resetGame: false)
+    DiscussionView(timerObject: TimerObject(timerColor: .blueTimeColor, lenght: 180), viewModel: GameViewModel(players: [], theme: Theme(name: "", image: "", words:[]), impostorCount: 1, hint: false, duration: 1), showFinishedView: false, resetGame: false)
 }
 
 

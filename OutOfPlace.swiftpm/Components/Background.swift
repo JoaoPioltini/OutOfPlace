@@ -20,7 +20,7 @@ struct Background: View {
                 // Fallback on earlier versions
             }
             
-            Image("background2")
+            Image("background")
                 .resizable()
                 .ignoresSafeArea()
                 

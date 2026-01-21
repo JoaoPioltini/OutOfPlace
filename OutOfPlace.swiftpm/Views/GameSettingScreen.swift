@@ -13,7 +13,7 @@ struct GameSettingScreen: View {
     @State private var impostors: Int = 1
     @State private var isLabel: Bool = false
     @State private var showPlayersScreen = false
-    @State private var duration: Int = 5
+    @State private var duration: Int = 3
     @State private var showGameScreen = false
     init(theme: Theme) {
         self.theme = theme
