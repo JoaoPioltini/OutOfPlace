@@ -10,7 +10,9 @@ import SwiftUI
 struct GameScreen: View {
     @StateObject var viewModel: GameViewModel
     @State var selectedPlayer: Player? = nil
+    @State private var width: CGFloat = 0
     @StateObject var timerObject: TimerObject
+    
     
     private let adaptiveColumn = [
         GridItem(.flexible(minimum: 50)),
@@ -63,10 +65,12 @@ struct GameScreen: View {
                                     }
                                     
                                 }
+                                .padding(.top)
                             }
                             
                         }
                     }
+                    .padding()
                     Button("Vote"){
                         if viewModel.allPlayersHaveSee(){
                             showDiscussionView = true
@@ -85,14 +89,12 @@ struct GameScreen: View {
                 }
                 .opacity(selectedPlayer == nil ? 1.0 : 0.5)
                 .animation(.easeIn(duration: 0.3), value: selectedPlayer)
-                .safeAreaInset(edge: .top){
-                    Color.clear.frame(height: 40)
-                }
                 
                 if let player = selectedPlayer{
                     ZStack{
                         RoundedRectangle(cornerRadius: 15)
                             .foregroundStyle(Color.primaryBlue)
+                            .frame(width: width / 2, height: width / 2)
                         VStack{
                             if player.role == .impostor{
                                 Text("Impostor")
@@ -100,7 +102,7 @@ struct GameScreen: View {
                                     .font(.title)
                                     .bold()
                                 if viewModel.hint{
-                                    Text("Hint: " + viewModel.textFor(player: player))
+                                    Text(viewModel.textFor(player: player))
                                         .foregroundStyle(Color.buttonColor)
                                         .font(.title)
                                 }
@@ -111,19 +113,28 @@ struct GameScreen: View {
                                     .foregroundStyle(Color.buttonColor)
                                     .font(.title)
                                     .bold()
-                                Text(viewModel.secretWord)
+                                Text("Word: " + viewModel.secretWord)
                                     .foregroundStyle(Color.buttonColor)
                                     .font(.title)
                             }
-                            Button("OK"){
+                            Button{
                                 viewModel.markAsSeen(player: player)
                                 selectedPlayer = nil
                             }
-                            .background(Color.buttonColor)
-                            .cornerRadius(15)
+                            label:{
+                                ZStack{
+                                    RoundedRectangle(cornerRadius: 15)
+                                        .foregroundStyle(Color.buttonColor)
+                                    Text("OK")
+                                        .bold()
+                                }
+                                .frame(width: width / 6, height: width / 6)
+                                
+                            }
+                           
                         }
                     }
-                    .frame(width: 200, height: 200)
+               
                 }
                 NavigationLink(
                     destination: DiscussionView(timerObject: timerObject, viewModel: viewModel),
@@ -131,6 +142,9 @@ struct GameScreen: View {
                 ) {
                     EmptyView()
                 }
+            }
+            .readSize{ size in
+                width = size.width
             }
             .safeAreaInset(edge: .top){
                 VStack{
@@ -165,10 +179,16 @@ struct GameScreen: View {
                 iconName: .cloud,
                 hasSeenWord: false,
                 role: .civilian
+            ),
+            Player(
+                name: "Jogador 3",
+                iconName: .cloud,
+                hasSeenWord: false,
+                role: .civilian
             )
         ],
         theme: Theme(
-            name: "Teste",
+            name: "places",
             image: "random",
             words: ["Praia", "Hospital", "Escola"]
         ),

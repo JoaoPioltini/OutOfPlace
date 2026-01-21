@@ -89,7 +89,7 @@ struct DiscussionView: View {
                 
                 
             }
-//            .padding(.bottom)
+            .padding(.bottom)
         }
        
         .onAppear(){

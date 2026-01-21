@@ -24,7 +24,7 @@ struct PlayersScreen: View {
                         .foregroundStyle(Color.buttonColor)
                 }
              
-                    
+                
                     ForEach(players) { player in
                         ZStack{
                             RoundedRectangle(cornerRadius: 10)
@@ -63,6 +63,7 @@ struct PlayersScreen: View {
                         }
                         .frame(maxWidth: 320, maxHeight: 80)
                     }
+                
                 
                 Button{
                     players.append(Player(name: "Player \(players.count + 1)", iconName: .stand, hasSeenWord: false, role: .civilian))

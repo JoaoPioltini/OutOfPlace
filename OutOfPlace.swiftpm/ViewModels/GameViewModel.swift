@@ -43,7 +43,7 @@ class GameViewModel: ObservableObject{
     
     func textFor(player: Player) -> String{
         if player.role == .impostor{
-            return hint ? "Dica \(theme.name)" : "Voce é o impostor"
+            return hint ? "Hint: \(theme.name)" : "Voce é o impostor"
         }
         else{
             return secretWord

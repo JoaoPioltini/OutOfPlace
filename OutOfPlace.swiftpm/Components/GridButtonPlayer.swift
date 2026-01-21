@@ -41,9 +41,6 @@ struct GridButtonPlayer: View {
                         .padding(.top)
                         
                 }
-                   
-                
-                   
             }
             .readSize{ size in
                 width = size.width

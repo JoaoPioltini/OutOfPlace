@@ -19,30 +19,34 @@ struct InitialScreen: View {
                         .foregroundStyle(Color.primaryBlue)
                         .font(.largeTitle)
                         .bold()
-                    
-                    HStack{
-                        Text("How to play")
-                            .foregroundStyle(Color.buttonColor)
-                            .font(.title2)
-                        ZStack{
-                            Circle()
-                                .fill(Color.buttonColor)
-                                .frame(maxWidth: 44)
-                            Text("?")
-                                .font(.title2)
-                        }
                         
-                    }
+                    
+//                    HStack{
+//                        Text("How to play")
+//                            .foregroundStyle(Color.buttonColor)
+//                            .font(.title2)
+//                        ZStack{
+//                            Circle()
+//                                .fill(Color.buttonColor)
+//                                .frame(maxWidth: 44)
+//                            Text("?")
+//                                .font(.title2)
+//                        }
+//                        
+//                    }
                     
                     NavigationLink{
                         ThemesView()
                     } label:{
                         Text("Play")
+                            .font(.title)
+//                            .bold()
                     }
                     .buttonStyle(.primary)
                     .padding(.horizontal, .minimum(90, 150))
                     
                 }
+                
             }
         }
        

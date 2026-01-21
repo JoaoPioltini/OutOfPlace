@@ -17,8 +17,23 @@ struct ThemesView: View {
     
     var body: some View {
         NavigationStack{
+        
             ZStack{
                 Background()
+                
+                VStack{
+                    Text("Themes")
+                        .foregroundStyle(Color.buttonColor)
+                        .font(.largeTitle)
+                        .bold()
+                    Text("click on the theme you want to play")
+                        .foregroundStyle(Color.buttonColor)
+                        .font(.title3)
+                        .opacity(0.7)
+                    
+                    
+                    
+                    
                     ScrollView{
                         LazyVGrid(columns: adaptiveColumn, spacing: 16){
                             ForEach(Theme.all){ theme in
@@ -33,28 +48,13 @@ struct ThemesView: View {
                             }
                         }
                     }
-                
-                    
-                
-            }
-            .safeAreaInset(edge: .top){
-                VStack{
-                    Text("Themes")
-                        .foregroundStyle(Color.buttonColor)
-                        .font(.largeTitle)
-                        .bold()
-                    Text("click on the theme you want to play")
-                        .foregroundStyle(Color.buttonColor)
-                        .font(.title3)
-                        .opacity(0.7)
-                       
-                     
-                    
-                      
+                    .padding()
                 }
+              
+                
+                
+                
             }
-            
-//
             .safeAreaInset(edge: .bottom){
                 NavigationLink(){
                     if let selectedTheme{
@@ -71,7 +71,7 @@ struct ThemesView: View {
         }
     }
 }
-    
-    #Preview {
-        ThemesView()
-    }
+
+#Preview {
+    ThemesView()
+}
