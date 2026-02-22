@@ -1,10 +1,3 @@
-//
-//  SwiftUIView.swift
-//  OutOfPlace
-//
-//  Created by João Pedro Pioltini de Oliveira on 19/01/26.
-//
-
 import SwiftUI
 
 struct GameScreen: View {
@@ -13,14 +6,14 @@ struct GameScreen: View {
     @State private var width: CGFloat = 0
     @StateObject var timerObject: TimerObject
     
-    
     private let adaptiveColumn = [
         GridItem(.flexible(minimum: 50)),
         GridItem(.flexible(minimum: 50))
-        
     ]
-     
-    @State private var viewOpacity: Double = 1.0
+    
+    @State private var animateIn = false
+    @State private var animateOut = false
+    @State private var showReveal = false
     
     init(
         player: [Player],
@@ -47,95 +40,139 @@ struct GameScreen: View {
     @State var showDiscussionView: Bool = false
     @State var showAlert: Bool = false
     
-   
-    
     var body: some View {
         NavigationStack{
             ZStack{
                 Background()
+                
                 VStack(spacing: 0){
                     
                     ScrollView{
                         LazyVGrid(columns: adaptiveColumn, spacing: 0){
                             ForEach(viewModel.players){ player in
-                                ZStack{
-                                    GridButtonPlayer(player: player, isSelected: selectedPlayer?.id == player.id, viewModel: viewModel){
-                                        selectedPlayer = player
-                                        
-                                    }
+                                GridButtonPlayer(
+                                    player: player,
+                                    isSelected: selectedPlayer?.id == player.id,
+                                    viewModel: viewModel
+                                ){
                                     
+                                    Haptics.mediumImpact()
+                                    selectedPlayer = player
                                 }
                                 .padding(.top)
                             }
-                            
                         }
                     }
                     .padding()
-                    Button("Vote"){
+                    
+                    Button("Start the game"){
+                        
                         if viewModel.allPlayersHaveSee(){
-                            showDiscussionView = true
-                        }
-                        else{
+                            
+                            Haptics.lightImpact()
+                            
+                            withAnimation(.easeInOut(duration: 0.25)) {
+                                animateOut = true
+                            }
+                            
+                            DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                                showDiscussionView = true
+                            }
+                            
+                        } else {
+                            
+                            Haptics.warning()
                             showAlert = true
                         }
                     }
                     .buttonStyle(.primary)
                     .frame(maxWidth: 320, maxHeight: 80)
                     .padding(.bottom, 26)
-                    .alert("Not all players saw the", isPresented: $showAlert) {
-                               Button("OK", role: .cancel) { }
-                           }
-                    
+                    .alert("Not all players saw the word", isPresented: $showAlert) {
+                        Button("OK", role: .cancel) { }
+                    }
                 }
+                .opacity(animateIn ? 1 : 0)
+                .scaleEffect(animateIn ? 1 : 0.98)
+                .opacity(animateOut ? 0 : 1)
+                .animation(.easeInOut(duration: 0.25), value: animateIn)
+                .animation(.easeInOut(duration: 0.25), value: animateOut)
                 .opacity(selectedPlayer == nil ? 1.0 : 0.5)
                 .animation(.easeIn(duration: 0.3), value: selectedPlayer)
                 
-                if let player = selectedPlayer{
-                    ZStack{
-                        RoundedRectangle(cornerRadius: 15)
-                            .foregroundStyle(Color.primaryBlue)
-                            .frame(width: width / 2, height: width / 2)
-                        VStack{
-                            if player.role == .impostor{
+                // 🔥 Modal Revelação
+                if let player = selectedPlayer {
+                    ZStack {
+                        
+                        Color.black.opacity(showReveal ? 0.6 : 0)
+                            .ignoresSafeArea()
+                        
+                        VStack(spacing: 24) {
+                            
+                            if player.role == .impostor {
                                 Text("Impostor")
                                     .foregroundStyle(Color.buttonColor)
                                     .font(.title)
                                     .bold()
-                                if viewModel.hint{
-                                    Text(viewModel.textFor(player: player))
-                                        .foregroundStyle(Color.buttonColor)
-                                        .font(.title)
-                                }
-                                
-                            }
-                            else{
+                            } else {
                                 Text("Civilian")
                                     .foregroundStyle(Color.buttonColor)
                                     .font(.title)
                                     .bold()
-                                Text("Word: " + viewModel.secretWord)
+                                
+                                Text(viewModel.secretWord)
                                     .foregroundStyle(Color.buttonColor)
                                     .font(.title)
+                                    .multilineTextAlignment(.center)
+                                    .minimumScaleFactor(0.6)
+                                    .padding(.horizontal)
                             }
-                            Button{
-                                viewModel.markAsSeen(player: player)
-                                selectedPlayer = nil
-                            }
-                            label:{
-                                ZStack{
-                                    RoundedRectangle(cornerRadius: 15)
-                                        .foregroundStyle(Color.buttonColor)
-                                    Text("OK")
-                                        .bold()
-                                }
-                                .frame(width: width / 6, height: width / 6)
+                            
+                            Button {
                                 
+                                Haptics.selection()
+                                
+                                viewModel.markAsSeen(player: player)
+                                
+                                withAnimation(.easeInOut(duration: 0.25)) {
+                                    showReveal = false
+                                }
+                                
+                                DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                                    selectedPlayer = nil
+                                }
+                                
+                            } label: {
+                                Text("OK")
+                                    .bold()
+                                    .foregroundStyle(Color.black)
+                                    .frame(maxWidth: .infinity)
+                                    .padding()
+                                    .background(Color.buttonColor)
+                                    .clipShape(RoundedRectangle(cornerRadius: 14))
                             }
-                           
+                        }
+                        .padding(30)
+                        .frame(maxWidth: width * 0.8)
+                        .background(
+                            RoundedRectangle(cornerRadius: 24)
+                                .fill(Color.primaryBlue)
+                        )
+                        .scaleEffect(showReveal ? 1 : 0.6)
+                        .opacity(showReveal ? 1 : 0)
+                        .animation(
+                            .interpolatingSpring(stiffness: 180, damping: 12),
+                            value: showReveal
+                        )
+                    }
+                    .onAppear {
+                        Haptics.mediumImpact()
+                        withAnimation(.easeInOut(duration: 0.4)) {
+                            showReveal = true
                         }
                     }
-               
                 }
+                
                 NavigationLink(
                     destination: DiscussionView(timerObject: timerObject, viewModel: viewModel),
                     isActive: $showDiscussionView
@@ -146,6 +183,8 @@ struct GameScreen: View {
             .readSize{ size in
                 width = size.width
             }
+            
+            // ✅ TOPO RESTAURADO
             .safeAreaInset(edge: .top){
                 VStack{
                     Text("Players")
@@ -153,48 +192,19 @@ struct GameScreen: View {
                         .font(.largeTitle)
                         .bold()
                     
-                    
-                    Text("Click on yout name and discover the word")
+                    Text("Click on your name and discover the word")
                         .foregroundStyle(Color.buttonColor)
                         .opacity(0.7)
                         .font(.title3)
                 }
-                
+            }
+            
+            .navigationBarBackButtonHidden(true)
+            .interactiveDismissDisabled(true)
+            .onAppear {
+                animateIn = true
+                animateOut = false
             }
         }
     }
 }
-
-#Preview {
-    GameScreen(
-        player: [
-            Player(
-                name: "Jogador 1",
-                iconName: .cloud,
-                hasSeenWord: false,
-                role: .impostor
-            ),
-            Player(
-                name: "Jogador 2",
-                iconName: .cloud,
-                hasSeenWord: false,
-                role: .civilian
-            ),
-            Player(
-                name: "Jogador 3",
-                iconName: .cloud,
-                hasSeenWord: false,
-                role: .civilian
-            )
-        ],
-        theme: Theme(
-            name: "places",
-            image: "random",
-            words: ["Praia", "Hospital", "Escola"]
-        ),
-        impostorCount: 1,
-        hint: true, duration: 3
-    )
-}
-
-

@@ -36,51 +36,78 @@ enum PlayerRole{
     case civilian
 }
 
-enum PlayerIcon: String {
+enum PlayerIcon: String, CaseIterable {
     case sun = "sun.max"
     case moon = "moon"
-    case sailboat = "sailboat"
-    case stand = "figure.stand"
-    case heart = "heart"
     case cloud = "cloud"
+    case heart = "heart"
+    case flame = "flame"
+    case bolt = "bolt"
+    case star = "star"
+    case leaf = "leaf"
+    case hare = "hare"
+    case tortoise = "tortoise"
 }
 
-extension Theme{
+extension Theme {
+    
     static let places = Theme(
-        name: "Lugares",
+        name: "Places",
         image: "places",
-        words: ["Ponte", "Hospital"],
-        
-        )
+        words: [
+            "Bridge", "Hospital", "Cemetery", "Airport", "School",
+            "Mall", "Beach", "Restaurant", "Library", "Stadium",
+            "Museum", "Cinema", "Park", "Police Station", "Fire Station",
+            "Hotel", "Supermarket", "Subway", "Farm", "Castle"
+        ]
+    )
+
     static let characters = Theme(
-            name: "Personagens",
-            image: "characters",
-            words: ["Mickey", "Fiona"]
-        )
-        
+        name: "Characters",
+        image: "characters",
+        words: [
+            "Mickey", "Fiona", "Rapunzel", "Batman", "Superman",
+            "Harry Potter", "Elsa", "Shrek", "Iron Man", "Hulk",
+            "Wonder Woman", "Sherlock Holmes", "Spiderman", "Joker", "Darth Vader",
+            "Mario", "Luigi", "Naruto", "SpongeBob", "Simba"
+        ]
+    )
+    
     static let hobbies = Theme(
-            name: "Hobbies",
-            image: "hobbies",
-            words: ["Dançar"]
-        )
-        
+        name: "Hobbies",
+        image: "hobbies",
+        words: [
+            "Dance", "Video Game", "Gym", "Paint", "Cooking",
+            "Reading", "Swimming", "Running", "Cycling", "Photography",
+            "Fishing", "Traveling", "Writing", "Singing", "Drawing",
+            "Hiking", "Surfing", "Coding", "Gardening", "Skating"
+        ]
+    )
+    
     static let animals = Theme(
-            name: "Animais",
-            image: "animals",
-            words: ["Gorila"]
-        )
+        name: "Animals",
+        image: "animals",
+        words: [
+            "Gorilla", "Dog", "Bird", "Lion", "Tiger",
+            "Elephant", "Shark", "Dolphin", "Horse", "Cat",
+            "Wolf", "Fox", "Bear", "Penguin", "Eagle",
+            "Rabbit", "Snake", "Kangaroo", "Panda", "Zebra"
+        ]
+    )
 
     static let random = Theme(
         name: "Random",
         image: "random",
-        words: [places, characters, hobbies, animals].compactMap{ $0.name}
-        )
+        words: [places, characters, hobbies, animals]
+            .flatMap { $0.words }
+            .shuffled()
+    )
+
     static let all: [Theme] = [
-            .places,
-            .characters,
-            .hobbies,
-            .animals,
-            .random
-        ]
-        
+        .places,
+        .characters,
+        .hobbies,
+        .animals,
+        .random
+    ]
 }

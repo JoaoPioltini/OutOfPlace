@@ -5,6 +5,7 @@
 //  Created by João Pedro Pioltini de Oliveira on 16/01/26.
 //
 
+
 import SwiftUI
 
 struct SettingComponentList: View {

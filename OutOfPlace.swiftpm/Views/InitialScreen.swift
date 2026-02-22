@@ -8,49 +8,47 @@
 import SwiftUI
 
 struct InitialScreen: View {
-    @State var navigation: Bool = false
+    
+    @State private var goToThemes = false
+    @State private var animateOut = false
+    
     var body: some View {
         NavigationStack{
             ZStack{
                 Background()
+                
                 VStack{
                     Image("icon")
+                    
                     Text("Out Of Place")
                         .foregroundStyle(Color.primaryBlue)
                         .font(.largeTitle)
                         .bold()
+                    
+                    Button {
+                        withAnimation(.easeInOut(duration: 0.25)) {
+                            animateOut = true
+                        }
                         
-                    
-//                    HStack{
-//                        Text("How to play")
-//                            .foregroundStyle(Color.buttonColor)
-//                            .font(.title2)
-//                        ZStack{
-//                            Circle()
-//                                .fill(Color.buttonColor)
-//                                .frame(maxWidth: 44)
-//                            Text("?")
-//                                .font(.title2)
-//                        }
-//                        
-//                    }
-                    
-                    NavigationLink{
-                        ThemesView()
+                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
+                            goToThemes = true
+                        }
                     } label:{
                         Text("Play")
                             .font(.title)
-//                            .bold()
                     }
                     .buttonStyle(.primary)
                     .padding(.horizontal, .minimum(90, 150))
-                    
                 }
-                
+                .opacity(animateOut ? 0 : 1)
+                .scaleEffect(animateOut ? 0.98 : 1)
+                .animation(.easeInOut(duration: 0.25), value: animateOut)
+            }
+            .navigationDestination(isPresented: $goToThemes) {
+                ThemesView()
+                    
             }
         }
-       
-        
     }
 }
 

@@ -20,8 +20,8 @@ let package = Package(
             teamIdentifier: "LCN93X22N5",
             displayVersion: "1.0",
             bundleVersion: "1",
-            appIcon: .placeholder(icon: .chatMessage),
-            accentColor: .presetColor(.teal),
+            appIcon: .asset("AppIcon"),
+            accentColor: .presetColor(.cyan),
             supportedDeviceFamilies: [
                 .phone
             ],

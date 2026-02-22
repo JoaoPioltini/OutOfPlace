@@ -7,6 +7,7 @@ class TimerObject: ObservableObject {
 
     @Published var timeElapsed = 0   
     @Published var isTimerRunning = false
+    @Published var didFinish = false
 
     var timer: Timer? = nil
 
@@ -25,6 +26,8 @@ class TimerObject: ObservableObject {
 
     func startTimer() {
         guard !isTimerRunning else { return }
+        
+        didFinish = false
         isTimerRunning = true
 
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { _ in
@@ -32,6 +35,11 @@ class TimerObject: ObservableObject {
                 self.timeElapsed += 1
             } else {
                 self.stopTimer()
+                
+                if !self.didFinish {
+                    self.didFinish = true
+                    Haptics.success()
+                }
             }
         }
     }
@@ -45,5 +53,6 @@ class TimerObject: ObservableObject {
     func resetTimer() {
         stopTimer()
         timeElapsed = 0
+        didFinish = false
     }
 }
