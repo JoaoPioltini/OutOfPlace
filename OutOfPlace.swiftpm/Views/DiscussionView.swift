@@ -1,13 +1,11 @@
 import SwiftUI
 
 struct DiscussionView: View {
+    
     @Environment(\.dismiss) private var dismiss
     
     @StateObject var timerObject: TimerObject
     @StateObject var viewModel: GameViewModel
-    
-    @State private var resetGame = false
-    @State private var goToInitial = false
     
     @State private var showResetAlert = false
     @State private var showFinishAlert = false
@@ -15,48 +13,33 @@ struct DiscussionView: View {
     @State private var fadeOut = false
     
     var body: some View {
-        NavigationStack{
-            ZStack {
-                Background()
+        
+        ZStack {
+            Background()
+            
+            VStack {
+                TimerView(timerObject: timerObject)
                 
-                VStack {
-                    TimerView(timerObject: timerObject)
-                    
-                    HStack{
-                        Image(systemName: "ellipsis.message")
-                            .foregroundStyle(Color.buttonColor)
-                            .font(.title2)
-                        
-                        Text("Discussion phase")
-                            .foregroundStyle(Color.buttonColor)
-                            .font(.title2)
-                    }
-                    
-                    Text("One or more players **are impostors.**")
+                HStack{
+                    Image(systemName: "ellipsis.message")
                         .foregroundStyle(Color.buttonColor)
-                        .font(.title3)
+                        .font(.title2)
                     
-                    Text("They are trying to blend in!")
+                    Text("Discussion phase")
                         .foregroundStyle(Color.buttonColor)
-                        .font(.title3)
+                        .font(.title2)
                 }
-                .opacity(fadeOut ? 0 : 1)
-                .animation(.easeInOut(duration: 0.4), value: fadeOut)
+                
+                Text("One or more players **are impostors.**")
+                    .foregroundStyle(Color.buttonColor)
+                    .font(.title3)
+                
+                Text("They are trying to blend in!")
+                    .foregroundStyle(Color.buttonColor)
+                    .font(.title3)
             }
-            .navigationDestination(isPresented: $goToInitial) {
-                InitialScreen()
-                    .navigationBarBackButtonHidden(true)
-            }
-            .navigationDestination(isPresented: $resetGame) {
-                GameScreen(
-                    player: viewModel.players,
-                    theme: viewModel.theme,
-                    impostorCount: viewModel.impostorCount,
-                    hint: viewModel.hint,
-                    duration: viewModel.duration
-                )
-                .navigationBarBackButtonHidden(true)
-            }
+            .opacity(fadeOut ? 0 : 1)
+            .animation(.easeInOut(duration: 0.4), value: fadeOut)
         }
         .safeAreaInset(edge: .top){
             VStack{
@@ -101,7 +84,7 @@ struct DiscussionView: View {
                 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
                     viewModel.resetGame()
-                    resetGame = true
+                    dismiss() // volta para GameScreen
                 }
             }
         }
@@ -113,7 +96,7 @@ struct DiscussionView: View {
                 }
                 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                    goToInitial = true
+                    dismissToRoot()
                 }
             }
         }
@@ -126,5 +109,13 @@ struct DiscussionView: View {
             timerObject.stopTimer()
             timerObject.resetTimer()
         }
+    }
+    
+    // 🔥 Volta até a InitialScreen
+    private func dismissToRoot() {
+        dismiss()
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.05) { dismiss() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.10) { dismiss() }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) { dismiss() }
     }
 }

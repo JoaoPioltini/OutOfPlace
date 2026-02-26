@@ -1,36 +1,40 @@
-//
-//  SwiftUIView.swift
-//  OutOfPlace
-//
-//  Created by João Pedro Pioltini de Oliveira on 16/01/26.
-//
-
 import SwiftUI
 
 struct GridButton: View {
-    let image: String
+    let systemImage: String
     let name: String
     let isSelected: Bool
     let onSelect: () -> Void
     
     var body: some View {
         Button(action: onSelect) {
-            VStack {
-                Image(image)
-                    .resizable()
-                    .scaledToFit()
-                    .aspectRatio(1, contentMode: .fit)
-                    .clipShape(
-                        RoundedRectangle(cornerRadius: 10)
-                    )
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 10)
-                            .stroke(isSelected ? Color.green : Color.clear, lineWidth: 4)
-                    )
+            
+            ZStack {
                 
-                Text(name)
+                RoundedRectangle(cornerRadius: 15)
                     .foregroundStyle(Color.buttonColor)
+                
+                VStack(spacing: 12) {
+                    
+                    Image(systemName: systemImage)
+                        .font(.system(size: 36, weight: .bold))
+                        .foregroundStyle(Color.primaryBlue)
+                    
+                    Text(name)
+                        .foregroundStyle(Color.primaryBlue)
+                        .font(.headline)
+                        .bold()
+                }
             }
+            .frame(height: 130)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(
+                        isSelected ? Color.green : Color.clear,
+                        lineWidth: 4
+                    )
+            )
+            .animation(.easeInOut(duration: 0.2), value: isSelected)
         }
         .buttonStyle(.plain)
     }

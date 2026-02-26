@@ -1,23 +1,19 @@
-//
-//  SwiftUIView.swift
-//  OutOfPlace
-//
-//  Created by João Pedro Pioltini de Oliveira on 16/01/26.
-//
-
 import SwiftUI
 
 struct InitialScreen: View {
     
     @State private var goToThemes = false
     @State private var animateOut = false
+    @State private var showHowToPlay = false
     
     var body: some View {
-        NavigationStack{
-            ZStack{
+        NavigationStack {
+            
+            ZStack {
                 Background()
                 
-                VStack{
+                VStack(spacing: 24) {
+                    
                     Image("icon")
                     
                     Text("Out Of Place")
@@ -33,25 +29,49 @@ struct InitialScreen: View {
                         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
                             goToThemes = true
                         }
-                    } label:{
+                    } label: {
                         Text("Play")
                             .font(.title)
                     }
                     .buttonStyle(.primary)
-                    .padding(.horizontal, .minimum(90, 150))
+                    .padding(.horizontal, 120)
+                    
+                    // 🔥 How To Play
+                    Button {
+                        showHowToPlay = true
+                    } label: {
+                        HStack(spacing: 8) {
+                            Image(systemName: "questionmark.circle")
+                            Text("How To Play")
+                        }
+                        .font(.headline)
+                        .foregroundStyle(Color.primaryBlue)
+                        .padding(.vertical, 10)
+                        .padding(.horizontal, 18)
+                        .background(
+                            RoundedRectangle(cornerRadius: 14)
+                                .stroke(Color.primaryBlue.opacity(0.5), lineWidth: 1)
+                        )
+                    }
+                    
+                   
+                    NavigationLink(
+                        destination: ThemesView(),
+                        isActive: $goToThemes
+                    ) {
+                        EmptyView()
+                    }
                 }
                 .opacity(animateOut ? 0 : 1)
                 .scaleEffect(animateOut ? 0.98 : 1)
                 .animation(.easeInOut(duration: 0.25), value: animateOut)
             }
-            .navigationDestination(isPresented: $goToThemes) {
-                ThemesView()
-                    
+            .sheet(isPresented: $showHowToPlay) {
+                HowToPlayView()
+            }
+            .onAppear {
+                animateOut = false
             }
         }
     }
-}
-
-#Preview {
-    InitialScreen()
 }

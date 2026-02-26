@@ -16,10 +16,10 @@ struct Player: Identifiable, Equatable{
     
 }
 
-struct Theme: Identifiable{
-    var id = UUID()
-    var name: String
-    var image: String
+struct Theme: Identifiable {
+    let id = UUID()
+    let name: String
+    let systemImage: String
     let words: [String]
 }
 
@@ -50,64 +50,21 @@ enum PlayerIcon: String, CaseIterable {
 }
 
 extension Theme {
-    
-    static let places = Theme(
-        name: "Places",
-        image: "places",
-        words: [
-            "Bridge", "Hospital", "Cemetery", "Airport", "School",
-            "Mall", "Beach", "Restaurant", "Library", "Stadium",
-            "Museum", "Cinema", "Park", "Police Station", "Fire Station",
-            "Hotel", "Supermarket", "Subway", "Farm", "Castle"
-        ]
-    )
-
-    static let characters = Theme(
-        name: "Characters",
-        image: "characters",
-        words: [
-            "Mickey", "Fiona", "Rapunzel", "Batman", "Superman",
-            "Harry Potter", "Elsa", "Shrek", "Iron Man", "Hulk",
-            "Wonder Woman", "Sherlock Holmes", "Spiderman", "Joker", "Darth Vader",
-            "Mario", "Luigi", "Naruto", "SpongeBob", "Simba"
-        ]
-    )
-    
-    static let hobbies = Theme(
-        name: "Hobbies",
-        image: "hobbies",
-        words: [
-            "Dance", "Video Game", "Gym", "Paint", "Cooking",
-            "Reading", "Swimming", "Running", "Cycling", "Photography",
-            "Fishing", "Traveling", "Writing", "Singing", "Drawing",
-            "Hiking", "Surfing", "Coding", "Gardening", "Skating"
-        ]
-    )
-    
-    static let animals = Theme(
-        name: "Animals",
-        image: "animals",
-        words: [
-            "Gorilla", "Dog", "Bird", "Lion", "Tiger",
-            "Elephant", "Shark", "Dolphin", "Horse", "Cat",
-            "Wolf", "Fox", "Bear", "Penguin", "Eagle",
-            "Rabbit", "Snake", "Kangaroo", "Panda", "Zebra"
-        ]
-    )
-
-    static let random = Theme(
-        name: "Random",
-        image: "random",
-        words: [places, characters, hobbies, animals]
-            .flatMap { $0.words }
-            .shuffled()
-    )
-
     static let all: [Theme] = [
-        .places,
-        .characters,
-        .hobbies,
-        .animals,
-        .random
+        Theme(name: "Places",
+              systemImage: "building.2.fill",
+              words: ["Hospital", "Airport", "School"]),
+        
+        Theme(name: "Food",
+              systemImage: "fork.knife",
+              words: ["Pizza", "Burger", "Sushi"]),
+        
+        Theme(name: "Nature",
+              systemImage: "leaf.fill",
+              words: ["Forest", "Desert", "Beach"]),
+        
+        Theme(name: "Activities",
+              systemImage: "gamecontroller.fill",
+              words: ["Soccer", "Swimming", "Tennis"])
     ]
 }

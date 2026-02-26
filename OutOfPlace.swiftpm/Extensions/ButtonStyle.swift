@@ -15,7 +15,10 @@ struct PrimaryButtonStyle: ButtonStyle{
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .frame(maxWidth: .infinity, minHeight: 70)
-            .background(Color.primaryBlue)
+            .background(
+                RoundedRectangle(cornerRadius: 15)
+                    .fill(Color.primaryBlue)
+            )
             .clipShape(RoundedRectangle(cornerRadius: 10))
             .opacity(configuration.isPressed ? 0.85 : 1)
             .animation(.easeOut(duration: 0.15), value: configuration.isPressed)

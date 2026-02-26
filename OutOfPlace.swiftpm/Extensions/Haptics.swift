@@ -1,12 +1,6 @@
-//
-//  Haptics.swift
-//  OutOfPlace
-//
-//  Created by João Pedro Pioltini de Oliveira on 22/02/26.
-//
-
 import UIKit
 
+@MainActor
 final class Haptics {
     
     static func selection() {

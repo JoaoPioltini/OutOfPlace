@@ -1,10 +1,3 @@
-//
-//  ThemesView.swift
-//  OutOfPlace
-//
-//  Created by João Pedro Pioltini de Oliveira on 16/01/26.
-//
-
 import SwiftUI
 
 struct ThemesView: View {
@@ -15,87 +8,75 @@ struct ThemesView: View {
     ]
     
     @State var selectedTheme: Theme?
-    @State var showAlert = false
-    @State var navigate = false
+    @State private var showAlert = false
+    @State private var navigate = false
     
-    // animação sutil
-    @State var animateIn = false
-    @State var animateOut = false
+    @State private var animateIn = false
     
     var body: some View {
-        NavigationStack {
+        
+        ZStack {
+            Background()
             
-            ZStack {
-                Background()
+            VStack(spacing: 16) {
                 
-                VStack {
-                    Text("Themes")
-                        .foregroundStyle(Color.buttonColor)
-                        .font(.largeTitle)
-                        .bold()
-                    
-                    Text("click on the theme you want to play")
-                        .foregroundStyle(Color.buttonColor)
-                        .font(.title3)
-                        .opacity(0.7)
-                    
-                    ScrollView {
-                        LazyVGrid(columns: adaptiveColumn, spacing: 16) {
-                            ForEach(Theme.all) { theme in
-                                GridButton(
-                                    image: theme.image,
-                                    name: theme.name,
-                                    isSelected: selectedTheme?.id == theme.id
-                                ) {
+                Text("Themes")
+                    .foregroundStyle(Color.buttonColor)
+                    .font(.largeTitle)
+                    .bold()
+                
+                Text("Click on the theme you want to play")
+                    .foregroundStyle(Color.buttonColor)
+                    .font(.title3)
+                    .opacity(0.7)
+                
+                ScrollView {
+                    LazyVGrid(columns: adaptiveColumn, spacing: 16) {
+                        ForEach(Theme.all) { theme in
+                            
+                            GridButton(
+                                systemImage: theme.systemImage,
+                                name: theme.name,
+                                isSelected: selectedTheme?.id == theme.id
+                            ) {
+                                withAnimation(.easeInOut(duration: 0.2)) {
                                     selectedTheme = theme
                                 }
                             }
                         }
                     }
-                    .padding()
                 }
-                .opacity(animateIn ? 1 : 0)
-                .scaleEffect(animateIn ? 1 : 0.98)
-                .opacity(animateOut ? 0 : 1)
-                .animation(.easeInOut(duration: 0.25), value: animateIn)
-                .animation(.easeInOut(duration: 0.25), value: animateOut)
+                .padding(.top)
             }
-            .safeAreaInset(edge: .bottom) {
-                Button {
-                    if selectedTheme == nil {
-                        showAlert = true
-                    } else {
-                        withAnimation(.easeInOut(duration: 0.25)) {
-                            animateOut = true
-                        }
-                        
-                        DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) {
-                            navigate = true
-                        }
-                    }
-                } label: {
-                    Text("Confirm")
+            .padding()
+            .opacity(animateIn ? 1 : 0)
+            .scaleEffect(animateIn ? 1 : 0.98)
+            .animation(.easeInOut(duration: 0.3), value: animateIn)
+        }
+        .safeAreaInset(edge: .bottom) {
+            Button {
+                if selectedTheme == nil {
+                    showAlert = true
+                } else {
+                    navigate = true
                 }
-                .buttonStyle(.primary)
-                .padding(.horizontal, 24)
-                .padding(.bottom, 26)
+            } label: {
+                Text("Confirm")
             }
-            .navigationDestination(isPresented: $navigate) {
-                if let selectedTheme {
-                    GameSettingScreen(theme: selectedTheme)
-                }
-            }
-            .alert("You did not select a theme", isPresented: $showAlert) {
-                Button("OK", role: .cancel) { }
-            }
-            .onAppear {
-                animateIn = true
-                animateOut = false
+            .buttonStyle(.primary)
+            .padding(.horizontal, 24)
+            .padding(.bottom, 26)
+        }
+        .navigationDestination(isPresented: $navigate) {
+            if let selectedTheme {
+                GameSettingScreen(theme: selectedTheme)
             }
         }
+        .alert("You did not select a theme", isPresented: $showAlert) {
+            Button("OK", role: .cancel) { }
+        }
+        .onAppear {
+            animateIn = true
+        }
     }
-}
-
-#Preview {
-    ThemesView()
 }
