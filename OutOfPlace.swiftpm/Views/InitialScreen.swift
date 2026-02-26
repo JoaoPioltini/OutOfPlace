@@ -5,7 +5,7 @@ struct InitialScreen: View {
     @State private var goToThemes = false
     @State private var animateOut = false
     @State private var showHowToPlay = false
-    
+    @State private var returnToRoot = false
     var body: some View {
         NavigationStack {
             
@@ -36,7 +36,7 @@ struct InitialScreen: View {
                     .buttonStyle(.primary)
                     .padding(.horizontal, 120)
                     
-                    // 🔥 How To Play
+                   
                     Button {
                         showHowToPlay = true
                     } label: {
@@ -54,9 +54,8 @@ struct InitialScreen: View {
                         )
                     }
                     
-                   
                     NavigationLink(
-                        destination: ThemesView(),
+                        destination: ThemesView(returnToRoot: $returnToRoot),
                         isActive: $goToThemes
                     ) {
                         EmptyView()
@@ -71,6 +70,12 @@ struct InitialScreen: View {
             }
             .onAppear {
                 animateOut = false
+            }
+            .onChange(of: returnToRoot) { value in
+                if value {
+                    goToThemes = false
+                    returnToRoot = false
+                }
             }
         }
     }

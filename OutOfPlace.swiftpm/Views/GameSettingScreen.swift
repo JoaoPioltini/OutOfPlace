@@ -9,17 +9,18 @@ struct GameSettingScreen: View {
     @State private var showPlayersScreen = false
     @State private var duration: Int = 3
     @State private var showGameScreen = false
-    
+    @Binding var returnToRoot: Bool
     @State private var animateIn = false
     @State private var animateOut = false
     
-    init(theme: Theme) {
+    init(theme: Theme, returnToRoot: Binding<Bool>) {
         self.theme = theme
         _players = State(initialValue: [
             Player(name: "Player 1", iconName: .sun, hasSeenWord: false, role: .civilian),
             Player(name: "Player 2", iconName: .moon, hasSeenWord: false, role: .civilian),
             Player(name: "Player 3", iconName: .heart, hasSeenWord: false, role: .civilian)
         ])
+        _returnToRoot = returnToRoot
     }
     
     var body: some View {
@@ -93,7 +94,8 @@ struct GameSettingScreen: View {
                     theme: theme,
                     impostorCount: impostors,
                     hint: isLabel,
-                    duration: duration
+                    duration: duration,
+                    returnToRoot: $returnToRoot
                 ),
                 isActive: $showGameScreen
             ) {

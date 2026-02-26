@@ -9,7 +9,7 @@ struct DiscussionView: View {
     
     @State private var showResetAlert = false
     @State private var showFinishAlert = false
-    
+    @Binding var returnToRoot: Bool
     @State private var fadeOut = false
     
     var body: some View {
@@ -96,8 +96,8 @@ struct DiscussionView: View {
                 }
                 
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) {
-                    dismissToRoot()
-                }
+                        returnToRoot = true
+                    }
             }
         }
         .navigationBarBackButtonHidden(true)

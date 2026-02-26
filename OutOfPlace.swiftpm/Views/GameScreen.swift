@@ -7,7 +7,7 @@ struct GameScreen: View {
     
     @State private var selectedPlayer: Player? = nil
     @State private var width: CGFloat = 0
-    
+    @Binding var returnToRoot: Bool
     @State private var animateIn = false
     @State private var animateOut = false
     @State private var showReveal = false
@@ -25,7 +25,8 @@ struct GameScreen: View {
         theme: Theme,
         impostorCount: Int,
         hint: Bool,
-        duration: Int
+        duration: Int,
+        returnToRoot: Binding<Bool>
     ){
         _viewModel = StateObject(
             wrappedValue: GameViewModel(
@@ -43,6 +44,8 @@ struct GameScreen: View {
                 lenght: duration * 60
             )
         )
+        
+        _returnToRoot = returnToRoot
     }
     
     var body: some View {
@@ -104,7 +107,7 @@ struct GameScreen: View {
             .opacity(selectedPlayer == nil ? 1.0 : 0.5)
             .animation(.easeIn(duration: 0.3), value: selectedPlayer)
             
-            // 🔥 Modal Reveal
+   
             if let player = selectedPlayer {
                 ZStack {
                     
@@ -177,7 +180,11 @@ struct GameScreen: View {
             }
             
             NavigationLink(
-                destination: DiscussionView(timerObject: timerObject, viewModel: viewModel),
+                destination: DiscussionView(
+                    timerObject: timerObject,
+                    viewModel: viewModel,
+                    returnToRoot: $returnToRoot
+                ),
                 isActive: $showDiscussionView
             ) {
                 EmptyView()

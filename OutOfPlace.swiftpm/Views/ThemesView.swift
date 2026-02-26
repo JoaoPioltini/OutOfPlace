@@ -7,6 +7,7 @@ struct ThemesView: View {
         GridItem(.flexible(), spacing: 16)
     ]
     
+    @Binding var returnToRoot: Bool
     @State var selectedTheme: Theme?
     @State private var showAlert = false
     @State private var navigate = false
@@ -67,11 +68,19 @@ struct ThemesView: View {
             .padding(.horizontal, 24)
             .padding(.bottom, 26)
         }
-        .navigationDestination(isPresented: $navigate) {
+        NavigationLink(
+            isActive: $navigate
+        ) {
             if let selectedTheme {
-                GameSettingScreen(theme: selectedTheme)
+                GameSettingScreen(theme: selectedTheme, returnToRoot: $returnToRoot)
+            } else {
+                EmptyView()
             }
+        } label: {
+            EmptyView()
         }
+        
+       
         .alert("You did not select a theme", isPresented: $showAlert) {
             Button("OK", role: .cancel) { }
         }
