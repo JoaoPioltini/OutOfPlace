@@ -1,47 +1,41 @@
-# Swift Student Challenge
-> Status do Projeto: Em desenvolvimento :warning:
+#  Impostor 🎭
 
-##  Descrição do projeto
-App de jogos em que o celular é apenas um facilitador da experiência.
+Aplicativo desenvolvido para o Swift Student Challenge com foco em promover interação social entre amigos e familiares. A proposta do projeto é utilizar o iPhone como facilitador da experiência, incentivando a comunicação e a diversão entre os participantes, em vez de centralizar a atenção na tela.
 
-##  Como será o projeto
-O projeto trata-se de desenvolver um aplicativo de jogos para Iphone, voltado a famílias e amigos, no qual o celular atua como um facilitador da experiência, e não como o protagonista. O aplicativo será pensado para promover interação real entre as pessoas, oferecendo um design acessível para diferentes idades, além de níveis de dificuldade adaptados a cada faixa etária.
+##  Sobre o Projeto 📱
 
-O MVP do app será composto pelo jogo Impostor, onde um dos jogadores, o impostor, não saberá a palavra, enquanto os outros jogadores saberão e tentarão descobrir quem é o impostor. O app contará com um algoritmo para determinar aleatoriamente quem é o impostor, um timer para a partida, uma lista de participantes, diferentes temas de palavras e a pontuação dos vencedores da partida.
+O jogo é baseado na dinâmica do clássico "Impostor". A cada rodada, uma palavra secreta é sorteada para os jogadores, exceto para um participante escolhido aleatoriamente como impostor. Enquanto os demais conhecem a palavra, o impostor deve tentar se passar por um deles sem saber qual é o tema.
 
+Ao final da discussão, os participantes votam para identificar o impostor. O aplicativo gerencia toda a lógica da partida, incluindo sorteio de papéis, temporizador, temas e sistema de pontuação.
 
-## Linguagem de desenvolvimento
+##  Funcionalidades ✨
 
-<img 
-    align="left" 
-    alt="Swift"
-    title="Swift" 
-    width="30px" 
-    style="padding-right: 10px;" 
-    src= "https://www.svgrepo.com/show/374112/swift.svg"
-/>
-Swift
+- Cadastro e seleção de participantes
+- Sorteio aleatório do impostor
+- Múltiplos temas de palavras
+- Temporizador para as rodadas
+- Sistema de pontuação
+- Ranking de vencedores
+- Feedback tátil utilizando CoreHaptics
+- Interface acessível para diferentes faixas etárias
 
-## Frameworks utilizados
+##  Tecnologias Utilizadas 🛠
 
-Interface: SwiftUI (declarativa e acessível)
+### Linguagem
+- Swift
 
-Persistência de Dados: SwiftData (armazenamento de perfis e rankings)
+### Frameworks
+- SwiftUI — construção da interface
+- SwiftData — persistência de dados e rankings
+- CoreHaptics — feedback tátil durante a experiência
 
-Experiência Sensorial: CoreHaptics (feedback tátil imersivo durante o sorteio e o timer)
+##  Objetivo 🎯
 
-## Funcionalidades
-Seleção de participantes
+Criar uma experiência divertida e acessível que incentive a interação presencial entre amigos e familiares, utilizando a tecnologia como apoio à dinâmica do jogo.
 
-Determinação do impostor
+##  Autor 👨‍💻
 
-Timer do jogo
-
-Ranking de vencedores
-
-## Autor
 João Pedro Pioltini de Oliveira
-
 
 ## Testes automatizados
 
