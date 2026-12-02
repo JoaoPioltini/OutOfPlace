@@ -1,4 +1,4 @@
-#  Impostor 🎭
+#  Impostor 
 
 Aplicativo desenvolvido para o Swift Student Challenge com foco em promover interação social entre amigos e familiares. A proposta do projeto é utilizar o iPhone como facilitador da experiência, incentivando a comunicação e a diversão entre os participantes, em vez de centralizar a atenção na tela.
 
