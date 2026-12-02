@@ -1,48 +1,56 @@
-#  Impostor 
+# OutOfPlace (Impostor) 🎭
 
-Aplicativo desenvolvido para o Swift Student Challenge com foco em promover interação social entre amigos e familiares. A proposta do projeto é utilizar o iPhone como facilitador da experiência, incentivando a comunicação e a diversão entre os participantes, em vez de centralizar a atenção na tela.
+Aplicativo iOS desenvolvido para o **Swift Student Challenge** com foco em promover interação social presencial entre amigos e familiares, usando o iPhone como apoio à dinâmica do jogo em vez de centralizar a atenção na tela.
 
-##  Sobre o Projeto 
+## Demonstração visual
 
-O jogo é baseado na dinâmica do clássico "Impostor". A cada rodada, uma palavra secreta é sorteada para os jogadores, exceto para um participante escolhido aleatoriamente como impostor. Enquanto os demais conhecem a palavra, o impostor deve tentar se passar por um deles sem saber qual é o tema.
+<!-- Adicione aqui um GIF curto ou 2–3 screenshots do app -->
+- **Baixar / Executar:** [Repositório no GitHub](https://github.com/JoaoPioltini/OutOfPlace) (`OutOfPlace.swiftpm` para Swift Playgrounds ou `OutOfPlace.xcodeproj` no Xcode).
 
-Ao final da discussão, os participantes votam para identificar o impostor. O aplicativo gerencia toda a lógica da partida, incluindo sorteio de papéis, temporizador, temas e sistema de pontuação.
+## Problema, público e status atual
 
-##  Funcionalidades 
+- **Problema:** Jogos de dedução social em grupo costumam depender de papel/caneta ou de aplicativos que exigem vários celulares.
+- **Público:** Grupos de 3 a 10 amigos ou familiares jogando presencialmente com um único iPhone.
+- **Status atual:** Concluído (versão de portfólio com suíte de testes unitários e de interface).
 
-- Cadastro e seleção de participantes
-- Sorteio aleatório do impostor
-- Múltiplos temas de palavras
-- Temporizador para as rodadas
-- Sistema de pontuação
-- Ranking de vencedores
-- Feedback tátil utilizando CoreHaptics
-- Interface acessível para diferentes faixas etárias
+## Contribuição individual
 
-##  Tecnologias Utilizadas 
+Projeto desenvolvido integralmente por **João Pedro Pioltini de Oliveira** (design de interface, lógica do jogo, timer, feedback tátil e testes automatizados).
 
-### Linguagem
-- Swift
+## Funcionalidades ✨
 
-### Frameworks
-- SwiftUI — construção da interface
-- SwiftData — persistência de dados e rankings
-- CoreHaptics — feedback tátil durante a experiência
+- Cadastro e seleção de 3 a 10 participantes
+- Sorteio aleatório do impostor e da palavra secreta
+- Múltiplos temas de palavras (incluindo modo aleatório e dica opcional para o impostor)
+- Temporizador configurável para a fase de discussão
+- Feedback tátil com CoreHaptics
+- Tela de instruções acessível
 
-##  Objetivo 
+## Tecnologias utilizadas 🛠
 
-Criar uma experiência divertida e acessível que incentive a interação presencial entre amigos e familiares, utilizando a tecnologia como apoio à dinâmica do jogo.
+- **Linguagem:** Swift
+- **Interface e ciclo de vida:** SwiftUI
+- **Feedback tátil:** CoreHaptics
+- **Testes:** XCTest e XCUITest
 
-##  Autor 👨‍💻
+## Como executar e testar
 
-João Pedro Pioltini de Oliveira
+### No Xcode (app e testes)
+1. Abra `OutOfPlace.xcodeproj`.
+2. Selecione o esquema **OutOfPlace** e um simulador de iPhone.
+3. Execute o app (`⌘R`) ou rode os testes (`⌘U`).
 
-## Testes automatizados
-
-Abra `OutOfPlace.xcodeproj`, selecione o esquema **OutOfPlace** e um simulador de iPhone e execute **Product > Test (⌘U)**. O projeto referencia os mesmos arquivos do pacote `OutOfPlace.swiftpm`, que continua disponível para o Swift Playgrounds.
-
-A suíte inclui testes unitários das regras do jogo e do timer e testes de interface dos principais fluxos de navegação. Instruções e cobertura: [Tests/README.md](Tests/README.md).
-
+### Via terminal
 ```bash
 ./Tests/run-tests.sh
 ```
+Mais detalhes sobre a cobertura em [Tests/README.md](Tests/README.md).
+
+### No Swift Playgrounds
+Abra `OutOfPlace.swiftpm` diretamente no Swift Playgrounds (macOS ou iPadOS).
+
+## Decisão técnica, alternativas e limitações
+
+- **Decisão:** Manter o pacote `OutOfPlace.swiftpm` intacto para compatibilidade com o Swift Playgrounds e adicionar um `OutOfPlace.xcodeproj` que referencia os mesmos arquivos-fonte para habilitar `XCTest` e `XCUITest`.
+- **Alternativas consideradas:** Migrar tudo para um projeto Xcode tradicional (quebraria a abertura direta no Swift Playgrounds) ou duplicar os arquivos no target de testes (geraria divergência de código).
+- **Limitações conhecidas:** Os testes de interface dependem de um simulador iOS disponível no Xcode; em ambientes sem simulador configurado, apenas a compilação e os testes unitários podem ser executados.
