@@ -76,7 +76,9 @@ struct SettingComponentList: View {
                     Text("Hint for impostor")
                         .foregroundStyle(Color.black)
                     Spacer()
-                    Toggle("", isOn: $isLabel)
+                    Toggle("Hint for impostor", isOn: $isLabel)
+                        .labelsHidden()
+                        .accessibilityIdentifier("settings.hint")
 
                    
                 }

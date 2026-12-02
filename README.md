@@ -42,3 +42,13 @@ Ranking de vencedores
 ## Autor
 João Pedro Pioltini de Oliveira
 
+
+## Testes automatizados
+
+Abra `OutOfPlace.xcodeproj`, selecione o esquema **OutOfPlace** e um simulador de iPhone e execute **Product > Test (⌘U)**. O projeto referencia os mesmos arquivos do pacote `OutOfPlace.swiftpm`, que continua disponível para o Swift Playgrounds.
+
+A suíte inclui testes unitários das regras do jogo e do timer e testes de interface dos principais fluxos de navegação. Instruções e cobertura: [Tests/README.md](Tests/README.md).
+
+```bash
+./Tests/run-tests.sh
+```

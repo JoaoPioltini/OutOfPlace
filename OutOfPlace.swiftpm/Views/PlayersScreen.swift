@@ -28,6 +28,7 @@ struct PlayersScreen: View {
                         .foregroundStyle(Color.buttonColor)
 
                     Text("\(players.count)")
+                        .accessibilityIdentifier("players.count")
                         .font(.largeTitle)
                         .foregroundStyle(Color.buttonColor)
                 }
@@ -122,6 +123,8 @@ struct PlayersScreen: View {
                     }
                     .padding(.top)
                 }
+                .accessibilityLabel("Add player")
+                .accessibilityIdentifier("players.add")
 
                 Spacer()
             }
