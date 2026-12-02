@@ -14,6 +14,7 @@ struct PlayersScreen: View {
     @State private var showLimitAlert = false
     
     private let availableIcons = PlayerIcon.allCases
+    private let maximumPlayers = 10
 
     var body: some View {
         ZStack {
@@ -89,12 +90,13 @@ struct PlayersScreen: View {
                         }
                     }
                 }
+                .frame(maxHeight: 460)
                 .listStyle(.plain)
                 .scrollContentBackground(.hidden)
                 .background(Color.clear)
 
                 Button {
-                    if players.count < 10 {
+                    if players.count < maximumPlayers {
                         let icon = availableIcons[players.count % availableIcons.count]
                         players.append(
                             Player(
@@ -126,7 +128,7 @@ struct PlayersScreen: View {
                 Color.clear.frame(height: 40)
             }
         }
-        .alert("Maximum of 10 players reached", isPresented: $showLimitAlert) {
+        .alert("Maximum of \(maximumPlayers) players reached", isPresented: $showLimitAlert) {
             Button("OK", role: .cancel) { }
         }
     }

@@ -50,7 +50,7 @@ enum PlayerIcon: String, CaseIterable {
 }
 
 extension Theme {
-    static let all: [Theme] = [
+    private static let categories: [Theme] = [
         Theme(name: "Places",
               systemImage: "building.2.fill",
               words: ["Hospital", "Airport", "School"]),
@@ -66,5 +66,10 @@ extension Theme {
         Theme(name: "Activities",
               systemImage: "gamecontroller.fill",
               words: ["Soccer", "Swimming", "Tennis"])
+    ]
+    static let all: [Theme] = categories + [
+        Theme(name: "Random",
+              systemImage: "shuffle",
+              words: categories.flatMap(\.words))
     ]
 }
