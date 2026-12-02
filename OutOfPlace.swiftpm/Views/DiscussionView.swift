@@ -3,9 +3,10 @@ import SwiftUI
 struct DiscussionView: View {
     
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.scenePhase) private var scenePhase
     
-    @StateObject var timerObject: TimerObject
-    @StateObject var viewModel: GameViewModel
+    @ObservedObject var timerObject: TimerObject
+    @ObservedObject var viewModel: GameViewModel
     
     @State private var showResetAlert = false
     @State private var showFinishAlert = false
@@ -104,6 +105,9 @@ struct DiscussionView: View {
         .interactiveDismissDisabled(true)
         .onAppear{
             timerObject.startTimer()
+        }
+        .onChange(of: scenePhase) { phase in
+            if phase == .active { timerObject.refresh() }
         }
         .onDisappear{
             timerObject.stopTimer()

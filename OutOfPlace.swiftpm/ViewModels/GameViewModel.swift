@@ -8,7 +8,21 @@
 import Foundation
 
 
-class GameViewModel: ObservableObject{
+@MainActor
+final class GameViewModel: ObservableObject{
+    static let minimumPlayers = 3
+    static let maximumPlayers = 10
+
+    static func isValidConfiguration(playerCount: Int, impostorCount: Int, duration: Int, theme: Theme) -> Bool {
+        (minimumPlayers...maximumPlayers).contains(playerCount)
+            && impostorCount >= 1 && impostorCount < playerCount
+            && duration > 0 && !theme.words.isEmpty
+    }
+
+    var isValidConfiguration: Bool {
+        Self.isValidConfiguration(playerCount: players.count, impostorCount: impostorCount, duration: duration, theme: theme)
+    }
+
     @Published var players: [Player]
     @Published var secretWord: String
     let theme: Theme
@@ -33,6 +47,8 @@ class GameViewModel: ObservableObject{
             players[i].hasSeenWord = false
         }
         
+        guard isValidConfiguration else { return }
+
         let shuffled = players.indices.shuffled()
         let impostor = shuffled.prefix(impostorCount)
         
@@ -58,7 +74,7 @@ class GameViewModel: ObservableObject{
     }
     
     func allPlayersHaveSee() -> Bool{
-        players.allSatisfy{
+        isValidConfiguration && players.allSatisfy{
             $0.hasSeenWord
         }
         

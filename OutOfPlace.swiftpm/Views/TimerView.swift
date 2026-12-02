@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct TimerView: View {
-    @StateObject var timerObject: TimerObject
+    @ObservedObject var timerObject: TimerObject
     @State private var width: CGFloat = 0
     @State private var blink = false
     

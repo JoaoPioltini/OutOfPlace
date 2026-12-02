@@ -121,13 +121,19 @@ struct GameScreen: View {
                                 .foregroundStyle(Color.buttonColor)
                                 .font(.title)
                                 .bold()
+
+                            if viewModel.hint {
+                                Text(viewModel.textFor(player: player))
+                                    .foregroundStyle(Color.buttonColor)
+                                    .multilineTextAlignment(.center)
+                            }
                         } else {
                             Text("Civilian")
                                 .foregroundStyle(Color.buttonColor)
                                 .font(.title)
                                 .bold()
                             
-                            Text(viewModel.secretWord)
+                            Text(viewModel.textFor(player: player))
                                 .foregroundStyle(Color.buttonColor)
                                 .font(.title)
                                 .multilineTextAlignment(.center)

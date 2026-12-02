@@ -68,6 +68,7 @@ struct GameSettingScreen: View {
             }
             .safeAreaInset(edge: .bottom) {
                 Button("Discover the word") {
+                    guard canStartGame else { return }
                     withAnimation(.easeInOut(duration: 0.25)) {
                         animateOut = true
                     }
@@ -77,6 +78,7 @@ struct GameSettingScreen: View {
                     }
                 }
                 .buttonStyle(.primary)
+                .disabled(!canStartGame)
                 .frame(maxWidth: 320, maxHeight: 80)
             }
             .padding()
@@ -102,9 +104,18 @@ struct GameSettingScreen: View {
                 EmptyView()
             }
         }
+        .onChange(of: players.count) { count in
+            impostors = min(max(impostors, 1), max(count - 1, 1))
+        }
         .onAppear {
             animateIn = true
             animateOut = false
         }
+    }
+    private var canStartGame: Bool {
+        GameViewModel.isValidConfiguration(
+            playerCount: players.count, impostorCount: impostors,
+            duration: duration, theme: theme
+        )
     }
 }

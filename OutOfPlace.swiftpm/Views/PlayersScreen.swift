@@ -14,7 +14,7 @@ struct PlayersScreen: View {
     @State private var showLimitAlert = false
     
     private let availableIcons = PlayerIcon.allCases
-    private let maximumPlayers = 10
+    private let maximumPlayers = GameViewModel.maximumPlayers
 
     var body: some View {
         ZStack {
@@ -81,12 +81,14 @@ struct PlayersScreen: View {
                         .listRowInsets(EdgeInsets(top: 6, leading: 0, bottom: 6, trailing: 0))
                         .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                             Button(role: .destructive) {
-                                if let index = players.firstIndex(where: { $0.id == player.id }) {
+                                if players.count > GameViewModel.minimumPlayers,
+                                   let index = players.firstIndex(where: { $0.id == player.id }) {
                                     players.remove(at: index)
                                 }
                             } label: {
                                 Label("Delete", systemImage: "trash")
                             }
+                            .disabled(players.count <= GameViewModel.minimumPlayers)
                         }
                     }
                 }
