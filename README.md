@@ -1,4 +1,4 @@
-# OutOfPlace (Impostor) 🎭
+# OutOfPlace (Impostor) 
 
 Aplicativo iOS desenvolvido para o **Swift Student Challenge** com foco em promover interação social presencial entre amigos e familiares, usando o iPhone como apoio à dinâmica do jogo em vez de centralizar a atenção na tela.
 
@@ -17,7 +17,7 @@ Aplicativo iOS desenvolvido para o **Swift Student Challenge** com foco em promo
 
 Projeto desenvolvido integralmente por **João Pedro Pioltini de Oliveira** (design de interface, lógica do jogo, timer, feedback tátil e testes automatizados).
 
-## Funcionalidades ✨
+## Funcionalidades 
 
 - Cadastro e seleção de 3 a 10 participantes
 - Sorteio aleatório do impostor e da palavra secreta
