@@ -1,10 +1,3 @@
-//
-//  SwiftUIView.swift
-//  OutOfPlace
-//
-//  Created by João Pedro Pioltini de Oliveira on 16/01/26.
-//
-
 import SwiftUI
 
 struct GridButtonPlayer: View {
@@ -12,48 +5,50 @@ struct GridButtonPlayer: View {
     let isSelected: Bool
     @ObservedObject var viewModel: GameViewModel
     let onSelect: () -> Void
+    
     @State private var width: CGFloat = 0
-   
+    
     var body: some View {
-        Button(action: {
-            if !player.hasSeenWord{
+        Button {
+            if !player.hasSeenWord {
                 onSelect()
             }
-        }
-        ){
-           
-                ZStack{
-                    RoundedRectangle(cornerRadius: 10)
-                        .foregroundStyle(Color.buttonColor)
-                        .scaledToFit()
-                        .aspectRatio(1, contentMode: .fit)
-                                              
-                    VStack{
+        } label: {
+            
+            ZStack {
+              
+                RoundedRectangle(cornerRadius: 15)
+                    .foregroundStyle(Color.buttonColor)
+                
+                VStack(spacing: 12) {
                     
                     Image(systemName: player.iconName.rawValue)
-                        .font(.system(size: width / 2))
-                        .foregroundStyle(Color.black)
-                        
+                        .font(.system(size: width * 0.35, weight: .bold))
+                        .foregroundStyle(Color.primaryBlue)
                     
                     Text(player.name)
-                        .foregroundStyle(Color.black)
-                        .font(.title)
-                        .padding(.top)
-                        
+                        .foregroundStyle(Color.primaryBlue)
+                        .font(.headline)
+                        .bold()
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.7)
                 }
             }
-            .readSize{ size in
-                width = size.width
-            }
+            .aspectRatio(1, contentMode: .fit)
+            .overlay(
+                RoundedRectangle(cornerRadius: 15)
+                    .stroke(
+                        isSelected ? Color.green : Color.clear,
+                        lineWidth: 4
+                    )
+            )
             .opacity(player.hasSeenWord ? 0.5 : 1)
+            .animation(.easeInOut(duration: 0.2), value: isSelected)
         }
+        .buttonStyle(.plain)
         .disabled(player.hasSeenWord)
-        
+        .readSize { size in
+            width = size.width
+        }
     }
 }
-
-//#Preview {
-//    GridButtonPlayer(player: Player(name: "jogador 1", iconName: .cloud, hasSeenWord: false, role: .impostor), isSelected: false, onSelect: {})
-//}
-
-

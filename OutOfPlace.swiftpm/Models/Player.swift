@@ -16,10 +16,10 @@ struct Player: Identifiable, Equatable{
     
 }
 
-struct Theme: Identifiable{
-    var id = UUID()
-    var name: String
-    var image: String
+struct Theme: Identifiable {
+    let id = UUID()
+    let name: String
+    let systemImage: String
     let words: [String]
 }
 
@@ -36,51 +36,35 @@ enum PlayerRole{
     case civilian
 }
 
-enum PlayerIcon: String {
+enum PlayerIcon: String, CaseIterable {
     case sun = "sun.max"
     case moon = "moon"
-    case sailboat = "sailboat"
-    case stand = "figure.stand"
-    case heart = "heart"
     case cloud = "cloud"
+    case heart = "heart"
+    case flame = "flame"
+    case bolt = "bolt"
+    case star = "star"
+    case leaf = "leaf"
+    case hare = "hare"
+    case tortoise = "tortoise"
 }
 
-extension Theme{
-    static let places = Theme(
-        name: "Lugares",
-        image: "places",
-        words: ["Ponte", "Hospital"],
-        
-        )
-    static let characters = Theme(
-            name: "Personagens",
-            image: "characters",
-            words: ["Mickey", "Fiona"]
-        )
-        
-    static let hobbies = Theme(
-            name: "Hobbies",
-            image: "hobbies",
-            words: ["Dançar"]
-        )
-        
-    static let animals = Theme(
-            name: "Animais",
-            image: "animals",
-            words: ["Gorila"]
-        )
-
-    static let random = Theme(
-        name: "Random",
-        image: "random",
-        words: [places, characters, hobbies, animals].compactMap{ $0.name}
-        )
+extension Theme {
     static let all: [Theme] = [
-            .places,
-            .characters,
-            .hobbies,
-            .animals,
-            .random
-        ]
+        Theme(name: "Places",
+              systemImage: "building.2.fill",
+              words: ["Hospital", "Airport", "School"]),
         
+        Theme(name: "Food",
+              systemImage: "fork.knife",
+              words: ["Pizza", "Burger", "Sushi"]),
+        
+        Theme(name: "Nature",
+              systemImage: "leaf.fill",
+              words: ["Forest", "Desert", "Beach"]),
+        
+        Theme(name: "Activities",
+              systemImage: "gamecontroller.fill",
+              words: ["Soccer", "Swimming", "Tennis"])
+    ]
 }
